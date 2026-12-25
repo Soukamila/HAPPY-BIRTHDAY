@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A little digital surprise crafted with creativity for Ange." />
+  <title>Psst... Ange 👀</title>
+
+  <!-- Local bundled fonts (100% offline-ready: Fraunces, Plus Jakarta Sans, Caveat, Space Mono) -->
+  <link rel="stylesheet" href="fonts/fonts.css" />
+
+  <!-- Cheerful inline SVG favicon (no spoilers!) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF8ED'/%3E%3Cpath d='M32 8l6.2 17.8L56 32l-17.8 6.2L32 56l-6.2-17.8L8 32l17.8-6.2z' fill='%23FF786B'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FFD66B'/%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-intro-active">
+  <!-- Subtle paper grain texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Fullscreen confetti canvas (celebration + gift explosion) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic curtain transition layer -->
+  <div id="curtain-transition" class="curtain-transition" aria-hidden="true">
+    <div class="curtain-band curtain-band--1"></div>
+    <div class="curtain-band curtain-band--2"></div>
+    <div class="curtain-band curtain-band--3"></div>
+    <div class="curtain-band curtain-band--4"></div>
+    <div class="curtain-band curtain-band--5"></div>
+  </div>
+
+  <!-- Floating UI chrome (revealed after Screen 1) -->
+  <header class="site-chrome" id="site-chrome" aria-hidden="true">
+    <div class="chrome-brand">
+      <span class="chrome-dot" aria-hidden="true"></span>
+      <span class="mono-label">FOR ANGE · 03.01</span>
+    </div>
+
+    <div class="chrome-controls">
+      <button
+        type="button"
+        id="music-toggle"
+        class="music-toggle"
+        aria-label="Mettre la musique en pause"
+        aria-pressed="true"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="music-toggle__label" id="music-toggle-label">Music On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Minimal section progress indicator (desktop) -->
+  <nav class="chapter-dots" id="chapter-dots" aria-label="Navigation des sections" aria-hidden="true">
+    <button type="button" class="chapter-dot is-active" data-target="screen-reveal" aria-label="Aller à la révélation">
+      <span class="chapter-dot__pip"></span>
+      <span class="chapter-dot__label mono-label">01</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="screen-message" aria-label="Aller au message personnel">
+      <span class="chapter-dot__pip"></span>
+      <span class="chapter-dot__label mono-label">02</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="screen-cake" aria-label="Aller au gâteau et faire un vœu">
+      <span class="chapter-dot__pip"></span>
+      <span class="chapter-dot__label mono-label">03</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="screen-gift" aria-label="Aller au cadeau interactif">
+      <span class="chapter-dot__pip"></span>
+      <span class="chapter-dot__label mono-label">04</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       SCREEN 1 — THE MYSTERY INTRODUCTION
+       Strictly NO "Happy Birthday" anywhere on this screen.
+       ===================================================================== -->
+  <section
+    id="screen-intro"
+    class="screen-intro"
+    aria-label="Introduction mystère"
+  >
+    <!-- Soft pastel atmosphere blobs -->
+    <div class="intro-bg-blob intro-bg-blob--coral" aria-hidden="true"></div>
+    <div class="intro-bg-blob intro-bg-blob--sky" aria-hidden="true"></div>
+    <div class="intro-bg-blob intro-bg-blob--yellow" aria-hidden="true"></div>
+    <div class="intro-bg-blob intro-bg-blob--lavender" aria-hidden="true"></div>
+
+    <!-- Subtle studio crop marks -->
+    <div class="studio-corner studio-corner--tl mono-label" aria-hidden="true">
+      <span class="crop-cross">+</span> EDITION: SECRET
+    </div>
+    <div class="studio-corner studio-corner--tr mono-label" aria-hidden="true">
+      NO SPOILERS <span class="crop-cross">+</span>
+    </div>
+    <div class="studio-corner studio-corner--bl mono-label" aria-hidden="true">
+      <span class="crop-cross">+</span> FIG. 01 / INVITATION
+    </div>
+    <div class="studio-corner studio-corner--br mono-label" aria-hidden="true">
+      HANDCRAFTED DIGITAL NOTE <span class="crop-cross">+</span>
+    </div>
+
+    <!-- Floating sculpted 3D geometric shapes with parallax depth -->
+    <div class="floating-stage" id="intro-parallax" aria-hidden="true">
+      <!-- Glossy coral sphere -->
+      <div class="float-obj obj-sphere obj-sphere--coral parallax-item" data-depth="28"></div>
+
+      <!-- Butter yellow rotating 4-point star -->
+      <div class="float-obj obj-star obj-star--yellow parallax-item" data-depth="42">
+        <svg viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="starYellow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE699" />
+              <stop offset="100%" stop-color="#F6B93B" />
+            </linearGradient>
+          </defs>
+          <path d="M50 4C53.5 29 71 46.5 96 50C71 53.5 53.5 71 50 96C46.5 71 29 53.5 4 50C29 46.5 46.5 29 50 4Z" fill="url(#starYellow)" />
+        </svg>
+      </div>
+
+      <!-- Sky blue 3D torus ring -->
+      <div class="float-obj obj-torus obj-torus--sky parallax-item" data-depth="22"></div>
+
+      <!-- Mint green pill capsule -->
+      <div class="float-obj obj-pill obj-pill--mint parallax-item" data-depth="34"></div>
+
+      <!-- Soft lavender arch / rainbow sculpture -->
+      <div class="float-obj obj-arch obj-arch--lavender parallax-item" data-depth="18">
+        <svg viewBox="0 0 120 70" fill="none">
+          <defs>
+            <linearGradient id="archLav" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DDD1F7" />
+              <stop offset="100%" stop-color="#AE97E6" />
+            </linearGradient>
+          </defs>
+          <path d="M16 62A44 44 0 0 1 104 62" stroke="url(#archLav)" stroke-width="22" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Coral little diamond sparkle -->
+      <div class="float-obj obj-sparkle obj-sparkle--coral parallax-item" data-depth="48">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 2C21.5 12 28 18.5 38 20C28 21.5 21.5 28 20 38C18.5 28 12 21.5 2 20C12 18.5 18.5 12 20 2Z" fill="#FF786B" />
+        </svg>
+      </div>
+
+      <!-- Sky little sparkle -->
+      <div class="float-obj obj-sparkle obj-sparkle--sky parallax-item" data-depth="36">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 2C21.5 12 28 18.5 38 20C28 21.5 21.5 28 20 38C18.5 28 12 21.5 2 20C12 18.5 18.5 12 20 2Z" fill="#8DCDF2" />
+        </svg>
+      </div>
+
+      <!-- Mint dotted sphere -->
+      <div class="float-obj obj-sphere obj-sphere--mint parallax-item" data-depth="40"></div>
+
+      <!-- Delicate floating particles container -->
+      <div class="intro-particles" id="intro-particles"></div>
+    </div>
+
+    <!-- Secret invitation centerpiece card -->
+    <div class="intro-card-wrap">
+      <div class="intro-card-stack" aria-hidden="true"></div>
+      <div class="intro-card" id="intro-card">
+        <div class="intro-card__top">
+          <span class="intro-badge">
+            <span class="intro-badge__dot"></span>
+            <span class="mono-label">PRIVATE INVITATION</span>
+          </span>
+          <span class="intro-stamp mono-label" aria-hidden="true">★ 01</span>
+        </div>
+
+        <h1 class="intro-title">
+          Psst... <span class="intro-name">Ange</span> <span class="intro-eye" aria-hidden="true">👀</span>
+        </h1>
+
+        <p class="intro-lead">
+          Tu pensais que j'allais oublier&nbsp;?
+        </p>
+
+        <p class="intro-sub">
+          J'ai préparé quelque chose pour toi.<br />
+          Mais chut… pas de spoilers&nbsp;!
+        </p>
+
+        <div class="intro-cta-wrap">
+          <button
+            type="button"
+            id="reveal-btn"
+            class="cta-button"
+          >
+            <span class="cta-button__shine" aria-hidden="true"></span>
+            <span class="cta-button__text">Click here, I have a surprise</span>
+            <span class="cta-button__arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <p class="intro-hint mono-label">
+          <span aria-hidden="true">♪</span> Turn sound up for the full experience
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN EXPERIENCE (Screens 2, 3, 4 — revealed after clicking the button)
+       ===================================================================== -->
+  <main id="experience" class="experience is-hidden" aria-hidden="true">
+
+    <!-- ===================================================================
+         SCREEN 2 — THE GRAND BIRTHDAY REVEAL
+         =================================================================== -->
+    <section id="screen-reveal" class="section screen-reveal" aria-label="Révélation d'anniversaire">
+      <!-- Ambient soft radial color washes -->
+      <div class="reveal-wash reveal-wash--1" aria-hidden="true"></div>
+      <div class="reveal-wash reveal-wash--2" aria-hidden="true"></div>
+      <div class="reveal-wash reveal-wash--3" aria-hidden="true"></div>
+
+      <!-- Rising floating balloons container -->
+      <div class="balloons-layer" id="balloons-layer" aria-hidden="true"></div>
+
+      <!-- Dancing 3D studio objects around the hero -->
+      <div class="floating-stage reveal-parallax" id="reveal-parallax" aria-hidden="true">
+        <div class="float-obj r-obj-star-1 parallax-item" data-depth="32">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 4C54 30 70 46 96 50C70 54 54 70 50 96C46 70 30 54 4 50C30 46 46 30 50 4Z" fill="#FFD66B" />
+          </svg>
+        </div>
+        <div class="float-obj r-obj-torus parallax-item" data-depth="24"></div>
+        <div class="float-obj r-obj-sphere-mint parallax-item" data-depth="36"></div>
+        <div class="float-obj r-obj-sphere-coral parallax-item" data-depth="20"></div>
+        <div class="float-obj r-obj-pill-lav parallax-item" data-depth="42"></div>
+        <div class="float-obj r-obj-squiggle parallax-item" data-depth="28">
+          <svg viewBox="0 0 120 44" fill="none">
+            <path d="M8 22C20 4 36 40 48 22C60 4 76 40 88 22C100 4 112 28 114 22" stroke="#FF786B" stroke-width="10" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="float-obj r-obj-star-2 parallax-item" data-depth="44">
+          <svg viewBox="0 0 60 60" fill="none">
+            <path d="M30 2C32.5 18 42 27.5 58 30C42 32.5 32.5 42 30 58C27.5 42 18 32.5 2 30C18 27.5 27.5 18 30 2Z" fill="#8DCDF2" />
+          </svg>
+        </div>
+        <div class="float-obj r-obj-plus parallax-item" data-depth="30">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 6V42M6 24H42" stroke="#A9D9C5" stroke-width="10" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="reveal-content">
+        <div class="date-pill reveal-anim">
+          <span class="date-pill__star" aria-hidden="true">✦</span>
+          <span class="mono-label">03 JANUARY — YOUR SPECIAL DAY</span>
+          <span class="date-pill__star" aria-hidden="true">✦</span>
+        </div>
+
+        <h1 class="birthday-headline" aria-label="Happy Birthday, Ange!">
+          <span class="headline-line headline-line--top" id="headline-top" data-text="HAPPY BIRTHDAY,"></span>
+          <span class="headline-line headline-line--name" id="headline-name" data-text="ANGE!"></span>
+        </h1>
+
+        <p class="reveal-subtitle reveal-anim">
+          A little digital surprise crafted with creativity, pixels &amp; friendship.
+        </p>
+
+        <div class="reveal-actions reveal-anim">
+          <a href="#screen-message" class="btn-primary scroll-link">
+            <span>Read your note</span>
+            <span class="btn-arrow-down" aria-hidden="true">↓</span>
+          </a>
+          <button type="button" id="confetti-burst-btn" class="btn-secondary">
+            <span aria-hidden="true">✦</span>
+            <span>More confetti</span>
+          </button>
+        </div>
+
+        <p class="reveal-micro-tip mono-label reveal-anim">
+          Tip: click the letters or pop a balloon
+        </p>
+      </div>
+    </section>
+
+    <!-- Editorial Ticker Divider -->
+    <div class="editorial-ribbon" aria-hidden="true">
+      <div class="editorial-ribbon__track">
+        <span>03 JANUARY</span>
+        <span class="ribbon-star">✦</span>
+        <span>HAPPY BIRTHDAY ANGE</span>
+        <span class="ribbon-star">✦</span>
+        <span>CREATIVITY OVER MONEY</span>
+        <span class="ribbon-star">✦</span>
+        <span>MAKE A WISH</span>
+        <span class="ribbon-star">✦</span>
+        <span>WITH LOVE, MITSOUKA</span>
+        <span class="ribbon-star">✦</span>
+        <span>DESIGN &amp; COMMUNICATION</span>
+        <span class="ribbon-star">✦</span>
+        <span>03 JANUARY</span>
+        <span class="ribbon-star">✦</span>
+        <span>HAPPY BIRTHDAY ANGE</span>
+        <span class="ribbon-star">✦</span>
+        <span>CREATIVITY OVER MONEY</span>
+        <span class="ribbon-star">✦</span>
+        <span>MAKE A WISH</span>
+        <span class="ribbon-star">✦</span>
+        <span>WITH LOVE, MITSOUKA</span>
+        <span class="ribbon-star">✦</span>
+        <span>DESIGN &amp; COMMUNICATION</span>
+        <span class="ribbon-star">✦</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SCREEN 3 — THE PERSONAL BIRTHDAY MESSAGE
+         Exact message preserved verbatim.
+         =================================================================== -->
+    <section id="screen-message" class="section screen-message" aria-label="Message personnel d'anniversaire">
+      <div class="message-deco message-deco--1" aria-hidden="true"></div>
+      <div class="message-deco message-deco--2" aria-hidden="true"></div>
+      <div class="message-deco-star message-deco-star--1" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M30 2C32.5 18 42 27.5 58 30C42 32.5 32.5 42 30 58C27.5 42 18 32.5 2 30C18 27.5 27.5 18 30 2Z" fill="#FFD66B" />
+        </svg>
+      </div>
+      <div class="message-deco-star message-deco-star--2" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M30 2C32.5 18 42 27.5 58 30C42 32.5 32.5 42 30 58C27.5 42 18 32.5 2 30C18 27.5 27.5 18 30 2Z" fill="#C8B8ED" />
+        </svg>
+      </div>
+
+      <div class="message-wrapper">
+        <div class="section-eyebrow reveal-on-scroll">
+          <span class="eyebrow-index mono-label">02</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="mono-label">A PERSONAL NOTE</span>
+        </div>
+
+        <div class="letter-stage reveal-on-scroll">
+          <!-- Stacked paper layers for editorial craft -->
+          <div class="letter-back letter-back--mint" aria-hidden="true"></div>
+          <div class="letter-back letter-back--lavender" aria-hidden="true"></div>
+
+          <!-- Playful washi tape accents -->
+          <div class="washi-tape washi-tape--left" aria-hidden="true"></div>
+          <div class="washi-tape washi-tape--right" aria-hidden="true"></div>
+
+          <article class="letter-card" id="letter-card">
+            <header class="letter-card__header">
+              <div class="letter-meta">
+                <span class="mono-label">DATE : 03.01</span>
+                <span class="mono-label">TO : ANGE</span>
+              </div>
+              <div class="letter-seal" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="22" fill="#FF786B" />
+                  <path d="M24 10l3.2 10.2L37.5 23.5l-10.3 3.3L24 37l-3.2-10.2L10.5 23.5l10.3-3.3z" fill="#FFFDF9" />
+                </svg>
+              </div>
+            </header>
+
+            <div class="letter-body" id="letter-body">
+              <p class="letter-salutation msg-line">
+                <span class="type-target" data-type="Hello Ange,">Hello Ange,</span><span class="type-caret" aria-hidden="true"></span>
+              </p>
+
+              <p class="msg-line">
+                Je n'ai peut-être pas d'argent pour t'offrir un cadeau, mais je peux utiliser une partie de mon savoir et de ma créativité pour t'offrir quelque chose d'un peu différent&nbsp;: <mark class="editorial-highlight editorial-highlight--yellow">un petit univers digital créé spécialement pour toi.</mark>
+              </p>
+
+              <p class="msg-line msg-line--emphasis">
+                En ce 3 janvier, je te souhaite un merveilleux Happy Birthday&nbsp;!
+              </p>
+
+              <p class="msg-line">
+                Que Dieu continue de guider tes pas, qu'Il bénisse tes projets, qu'Il ouvre devant toi des portes que tu n'aurais même pas imaginé franchir et qu'Il t'accorde la sagesse, la force et le courage nécessaires pour accomplir tout ce que tu entreprends.
+              </p>
+
+              <p class="msg-line">
+                Que cette nouvelle année de ta vie soit remplie <mark class="editorial-highlight editorial-highlight--mint">d'opportunités, de réussite, de santé, de paix et de belles surprises.</mark>
+              </p>
+
+              <p class="msg-line">
+                Continue de créer, de communiquer, d'inspirer et surtout de croire en ton potentiel. Que tes idées prennent vie et que ton talent t'emmène encore plus loin.
+              </p>
+
+              <p class="msg-line letter-blessing">
+                May God bless your new chapter!
+              </p>
+
+              <p class="msg-line letter-closing">
+                Happy Birthday, my friend!
+              </p>
+            </div>
+
+            <footer class="letter-signature msg-line">
+              <div class="signature-block">
+                <span class="signature-lead">Avec toute mon amitié,</span>
+                <span class="signature-name">Mitsouka</span>
+                <svg class="signature-flourish" viewBox="0 0 180 20" fill="none" aria-hidden="true">
+                  <path
+                    class="flourish-path"
+                    d="M4 13C42 4 86 18 128 8C148 4 162 11 176 7"
+                    stroke="#FF786B"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="letter-stamp mono-label" aria-hidden="true">
+                CRAFTED WITH<br />CREATIVITY ✦
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <div class="section-next-cue reveal-on-scroll">
+          <a href="#screen-cake" class="btn-secondary scroll-link">
+            <span>Make a wish</span>
+            <span class="btn-arrow-down" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3.5 — MAKE A WISH (BIRTHDAY CAKE & CANDLE)
+         =================================================================== -->
+    <section id="screen-cake" class="section screen-cake" aria-label="Gâteau d'anniversaire et vœu">
+      <div class="cake-ambient cake-ambient--warm" aria-hidden="true"></div>
+      <div class="cake-ambient cake-ambient--mint" aria-hidden="true"></div>
+      <div class="cake-ambient cake-ambient--lav" aria-hidden="true"></div>
+
+      <!-- Ambient floating sparkles around the cake stage -->
+      <div class="cake-deco-star cake-deco-star--1" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M30 2C32.5 18 42 27.5 58 30C42 32.5 32.5 42 30 58C27.5 42 18 32.5 2 30C18 27.5 27.5 18 30 2Z" fill="#FF786B" />
+        </svg>
+      </div>
+      <div class="cake-deco-star cake-deco-star--2" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <path d="M30 2C32.5 18 42 27.5 58 30C42 32.5 32.5 42 30 58C27.5 42 18 32.5 2 30C18 27.5 27.5 18 30 2Z" fill="#8DCDF2" />
+        </svg>
+      </div>
+
+      <div class="cake-wrapper">
+        <div class="section-eyebrow reveal-on-scroll">
+          <span class="eyebrow-index mono-label">03</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="mono-label">MAKE A WISH</span>
+        </div>
+
+        <h2 class="cake-heading reveal-on-scroll">
+          Fais un vœu, Ange&nbsp;!
+        </h2>
+
+        <p class="cake-sub reveal-on-scroll">
+          Ferme les yeux une seconde, pense à ce que tu désires le plus… puis souffle la bougie.
+        </p>
+
+        <div class="cake-stage reveal-on-scroll" id="cake-stage">
+          <!-- Warm golden aura radiating from the lit candle -->
+          <div class="candle-aura" id="candle-aura" aria-hidden="true"></div>
+
+          <!-- Rising golden wish stars (appear when candle is blown out) -->
+          <div class="wish-stars" id="wish-stars" aria-hidden="true"></div>
+
+          <!-- Tactile Illustrated Layered Cake -->
+          <div class="cake-scene" id="cake-scene">
+            <!-- Interactive Candle -->
+            <button
+              type="button"
+              class="candle-btn"
+              id="candle-btn"
+              aria-label="Souffler la bougie d'anniversaire"
+            >
+              <!-- Flame group -->
+              <span class="flame-wrap" id="flame-wrap" aria-hidden="true">
+                <span class="flame-glow"></span>
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+
+              <!-- Animated curling smoke wisps (appear after blowing out) -->
+              <span class="smoke-wrap" aria-hidden="true">
+                <span class="smoke-puff smoke-puff--1"></span>
+                <span class="smoke-puff smoke-puff--2"></span>
+                <span class="smoke-puff smoke-puff--3"></span>
+              </span>
+
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body" aria-hidden="true">
+                <span class="candle-stripe candle-stripe--1"></span>
+                <span class="candle-stripe candle-stripe--2"></span>
+                <span class="candle-stripe candle-stripe--3"></span>
+              </span>
+            </button>
+
+            <!-- Top Tier -->
+            <div class="cake-tier cake-tier--top" aria-hidden="true">
+              <div class="cake-frosting cake-frosting--top">
+                <span class="drip drip--1"></span>
+                <span class="drip drip--2"></span>
+                <span class="drip drip--3"></span>
+                <span class="drip drip--4"></span>
+                <span class="drip drip--5"></span>
+              </div>
+              <div class="cake-sprinkles">
+                <span class="sprinkle s-1"></span>
+                <span class="sprinkle s-2"></span>
+                <span class="sprinkle s-3"></span>
+                <span class="sprinkle s-4"></span>
+                <span class="sprinkle s-5"></span>
+                <span class="sprinkle s-6"></span>
+              </div>
+            </div>
+
+            <!-- Bottom Tier -->
+            <div class="cake-tier cake-tier--bottom" aria-hidden="true">
+              <div class="cake-frosting cake-frosting--bottom">
+                <span class="drip drip--b1"></span>
+                <span class="drip drip--b2"></span>
+                <span class="drip drip--b3"></span>
+                <span class="drip drip--b4"></span>
+                <span class="drip drip--b5"></span>
+                <span class="drip drip--b6"></span>
+              </div>
+              <div class="cake-cream-band"></div>
+              <div class="cake-sprinkles cake-sprinkles--bottom">
+                <span class="sprinkle sb-1"></span>
+                <span class="sprinkle sb-2"></span>
+                <span class="sprinkle sb-3"></span>
+                <span class="sprinkle sb-4"></span>
+                <span class="sprinkle sb-5"></span>
+                <span class="sprinkle sb-6"></span>
+                <span class="sprinkle sb-7"></span>
+                <span class="sprinkle sb-8"></span>
+              </div>
+            </div>
+
+            <!-- Ceramic Cake Stand & Shadow -->
+            <div class="cake-plate" aria-hidden="true"></div>
+            <div class="cake-pedestal" aria-hidden="true"></div>
+            <div class="cake-pedestal-base" aria-hidden="true"></div>
+            <div class="cake-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Interactive Blow Actions -->
+          <div class="cake-controls" id="cake-controls">
+            <button type="button" id="blow-btn" class="cta-button cake-blow-btn">
+              <span class="cta-button__shine" aria-hidden="true"></span>
+              <span>Souffler la bougie</span>
+              <span aria-hidden="true">💨</span>
+            </button>
+
+            <button type="button" id="mic-btn" class="btn-secondary mic-btn">
+              <span class="mic-dot" aria-hidden="true"></span>
+              <span id="mic-btn-label">Ou souffle dans ton micro</span>
+            </button>
+          </div>
+
+          <p class="mic-status mono-label" id="mic-status" aria-live="polite"></p>
+
+          <!-- Wish Fulfilled Card (revealed once the candle is blown out) -->
+          <div class="wish-card" id="wish-card" aria-hidden="true" role="status">
+            <div class="wish-card__sparkle" aria-hidden="true">✦</div>
+            <h3 class="wish-card__title">Que ton souhait se réalise, Ange&nbsp;!</h3>
+            <p class="wish-card__text">
+              L'univers a entendu ton vœu. Que cette nouvelle année illumine tes projets, tes idées et tout ce que tu bâtis avec passion.
+            </p>
+            <div class="wish-tags" aria-label="Bénédictions pour cette nouvelle année">
+              <span class="wish-tag wish-tag--coral">✦ Succès</span>
+              <span class="wish-tag wish-tag--sky">✦ Créativité</span>
+              <span class="wish-tag wish-tag--mint">✦ Paix &amp; Santé</span>
+              <span class="wish-tag wish-tag--lav">✦ Belles surprises</span>
+            </div>
+            <div class="wish-card__actions">
+              <button type="button" id="relight-btn" class="btn-secondary btn-small">
+                <span aria-hidden="true">🕯️</span>
+                <span>Rallumer la bougie</span>
+              </button>
+              <a href="#screen-gift" class="btn-primary btn-small scroll-link">
+                <span>Ouvrir ton cadeau</span>
+                <span class="btn-arrow-down" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 4 — THE INTERACTIVE 3D GIFT
+         =================================================================== -->
+    <section id="screen-gift" class="section screen-gift" aria-label="Le cadeau interactif">
+      <div class="gift-ambient gift-ambient--yellow" aria-hidden="true"></div>
+      <div class="gift-ambient gift-ambient--coral" aria-hidden="true"></div>
+      <div class="gift-ambient gift-ambient--sky" aria-hidden="true"></div>
+
+      <div class="gift-wrapper">
+        <div class="section-eyebrow reveal-on-scroll">
+          <span class="eyebrow-index mono-label">04</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="mono-label">ONE LAST THING</span>
+        </div>
+
+        <h2 class="gift-heading reveal-on-scroll">
+          There's a little surprise for you.
+        </h2>
+
+        <p class="gift-sub reveal-on-scroll">
+          Parce qu'un anniversaire mérite toujours une petite dose de magie.
+        </p>
+
+        <!-- Interactive 3D Gift Scene -->
+        <div class="gift-stage reveal-on-scroll" id="gift-stage">
+          <!-- Warm golden glow behind the box -->
+          <div class="gift-glow" id="gift-glow" aria-hidden="true"></div>
+
+          <!-- Rising sparkle burst dots -->
+          <div class="gift-sparkles" id="gift-sparkles" aria-hidden="true">
+            <span class="g-spark g-spark--1">✦</span>
+            <span class="g-spark g-spark--2">●</span>
+            <span class="g-spark g-spark--3">✦</span>
+            <span class="g-spark g-spark--4">◆</span>
+            <span class="g-spark g-spark--5">✦</span>
+            <span class="g-spark g-spark--6">●</span>
+            <span class="g-spark g-spark--7">✦</span>
+            <span class="g-spark g-spark--8">◆</span>
+          </div>
+
+          <!-- Interactive clickable 3D box button -->
+          <button
+            type="button"
+            id="gift-button"
+            class="gift-button"
+            aria-label="Clique pour ouvrir le cadeau surprise"
+            aria-expanded="false"
+            aria-controls="surprise-card"
+          >
+            <div class="gift-box-float">
+              <div class="gift-box" id="gift-box">
+                <!-- Light beam escaping when opened -->
+                <div class="gift-light-beam" aria-hidden="true"></div>
+
+                <!-- 3D Box Base -->
+                <div class="box-base">
+                  <div class="box-face box-front">
+                    <span class="ribbon-v"></span>
+                  </div>
+                  <div class="box-face box-back">
+                    <span class="ribbon-v"></span>
+                  </div>
+                  <div class="box-face box-right">
+                    <span class="ribbon-v"></span>
+                  </div>
+                  <div class="box-face box-left">
+                    <span class="ribbon-v"></span>
+                  </div>
+                  <div class="box-face box-bottom"></div>
+                  <div class="box-face box-inside"></div>
+                </div>
+
+                <!-- 3D Animated Lid + Sculpted Bow -->
+                <div class="box-lid" id="box-lid">
+                  <div class="lid-face lid-top">
+                    <span class="ribbon-v"></span>
+                    <span class="ribbon-h"></span>
+                    <!-- Playful Ribbon Bow -->
+                    <div class="gift-bow" aria-hidden="true">
+                      <span class="bow-loop bow-loop--1"></span>
+                      <span class="bow-loop bow-loop--2"></span>
+                      <span class="bow-loop bow-loop--3"></span>
+                      <span class="bow-loop bow-loop--4"></span>
+                      <span class="bow-knot"></span>
+                    </div>
+                  </div>
+                  <div class="lid-face lid-front"><span class="ribbon-v"></span></div>
+                  <div class="lid-face lid-back"><span class="ribbon-v"></span></div>
+                  <div class="lid-face lid-right"><span class="ribbon-v"></span></div>
+                  <div class="lid-face lid-left"><span class="ribbon-v"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floor Shadow breathing with the float -->
+            <div class="gift-shadow" aria-hidden="true"></div>
+
+            <span class="gift-cta-pill mono-label" id="gift-cta-pill">
+              Click to unwrap ✦
+            </span>
+          </button>
+
+          <!-- Surprise Card revealed after opening -->
+          <div
+            class="surprise-card"
+            id="surprise-card"
+            aria-hidden="true"
+            role="status"
+          >
+            <div class="surprise-card__accent" aria-hidden="true"></div>
+            <h3 class="surprise-card__title">🎉 Surprise&nbsp;!</h3>
+            <p class="surprise-card__text">
+              Le plus beau reste à venir, Ange. Continue d'avancer, de rêver grand et de mettre ta créativité au service de belles choses.
+            </p>
+            <p class="surprise-card__highlight">
+              Que cette année soit la tienne&nbsp;!
+            </p>
+            <div class="surprise-card__actions">
+              <button type="button" id="gift-replay-btn" class="btn-secondary btn-small">
+                <span aria-hidden="true">↻</span>
+                <span>Wrap it again</span>
+              </button>
+              <button type="button" id="gift-confetti-btn" class="btn-primary btn-small">
+                <span aria-hidden="true">✦</span>
+                <span>Celebrate again</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal joyful studio footer -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="mono-label">A LITTLE DIGITAL SURPRISE FOR ANGE · MADE BY MITSOUKA</span>
+          </div>
+          <div class="footer-actions">
+            <button type="button" id="restart-experience-btn" class="footer-link mono-label">
+              ↑ Replay from the start
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
